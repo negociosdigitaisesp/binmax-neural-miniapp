@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070B10">
+  <meta name="color-scheme" content="dark">
+  <title>BINMAX NEURAL AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="bmx-google-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" media="print">
+  <link rel="stylesheet" href="terminal.css">
+  <link rel="stylesheet" href="miniapp-overrides.css?v=3.6">
+</head>
+<body class="v2-body">
+  <div id="terminal-viewport" class="terminal-root miniapp-root nd-deck">
+
+    <!-- ====================================================================
+         FAIXA 1: FLOATING NOTCH HEADER (ÍCONES VETORIAIS PEQUENOS ESTILO WINDOWS 11 / NOTCHPIXEL)
+         ==================================================================== -->
+    <header class="nd-notch-bar">
+      <div class="nd-brand">
+        <div class="nd-brand-icon" id="brand-logo-slot" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="8" cy="8" r="2.2" />
+            <circle cx="3" cy="4.5" r="1.3" />
+            <circle cx="13" cy="4.5" r="1.3" />
+            <circle cx="3" cy="11.5" r="1.3" />
+            <circle cx="13" cy="11.5" r="1.3" />
+            <path d="M4.2 5.2L6.2 6.8M11.8 5.2L9.8 6.8M4.2 10.8L6.2 9.2M11.8 10.8L9.8 9.2" stroke-opacity="0.7" />
+          </svg>
+          <span class="nd-live-dot" id="v2-live-dot"></span>
+        </div>
+        <div class="nd-brand-copy">
+          <span class="nd-brand-name" id="brand-main-title">BINMAX <b>NEURAL AI</b></span>
+          <span class="nd-brand-sep">·</span>
+          <span class="nd-brand-sub" id="brand-sub-text">Dólares en Automático</span>
+        </div>
+      </div>
+
+      <div class="nd-utility-strip">
+        <!-- Conta Binmax -->
+        <button type="button" class="nd-util-chip is-clickable" id="deck-broker-pill" title="Cuenta Binmax">
+          <svg class="nd-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6.5 9.5L9.5 6.5M5.2 7.3L4 8.5a2.5 2.5 0 003.5 3.5l1.2-1.2M10.8 8.7L12 7.5A2.5 2.5 0 008.5 4L7.3 5.2" stroke-linecap="round"/>
+          </svg>
+          <span id="nd-broker-txt">Conectar</span>
+        </button>
+        <button type="button" class="broker-status-badge is-disconnected is-hidden" id="broker-status-badge">BINMAX</button>
+
+        <!-- Modo FREE (48h / Cota Diária A/B) ou VIP Ilimitado -->
+        <div id="ftd-strategic-bar" class="nd-util-chip nd-trial-chip" role="region" aria-label="Nivel de Acceso">
+          <svg class="nd-ico nd-ico-clock" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="8" cy="8" r="5.8" />
+            <path d="M8 4.8V8l2.2 1.4" stroke-linecap="round" />
+          </svg>
+          <svg class="nd-ico nd-ico-diamond" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+            <path d="M4.6 3.2h6.8l2.5 3.3L8 13.5 2.1 6.5l2.5-3.3z" stroke-linejoin="round" />
+            <path d="M2.3 6.5h11.4M8 3.2L6.1 6.5 8 13.5l1.9-7L8 3.2z" stroke-opacity="0.72" stroke-linejoin="round" />
+          </svg>
+          <span id="ftd-bar-text" class="v2-tabular">FREE 48H: 47:59:59</span>
+        </div>
+
+        <!-- Botão Gamificado FREE -> SUBIR A VIP / MIEMBRO VIP -->
+        <button type="button" class="nd-util-chip nd-vip-chip license-status-badge is-active" id="license-status-badge">
+          <svg class="nd-ico nd-ico-shield" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M8 2.2l4.8 2v3.6c0 3.1-2 5.2-4.8 6.1-2.8-.9-4.8-3-4.8-6.1V4.2L8 2.2z" />
+            <path d="M5.8 8.1l1.5 1.5 3-3.1" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="nd-ico nd-ico-crown" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+            <path d="M2.2 11.8L1.6 5.2l3.4 2.5L8 3.4l3 4.3 3.4-2.5-.6 6.6H2.2z" stroke-linejoin="round" />
+            <path d="M2.6 13.4h10.8" stroke-linecap="round" />
+          </svg>
+          <span id="nd-vip-txt">SUBIR A VIP</span>
+        </button>
+
+        <!-- Ícones Utilitários Pequenos (Som + Sync + Idioma) -->
+        <button type="button" class="nd-icon-btn" id="btn-sound-toggle" title="Audio" aria-label="Audio">
+          <svg class="nd-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 6.2h2.4L8.8 3.5v9L5.4 9.8H3V6.2z" stroke-linejoin="round"/>
+            <path d="M11 5.6a3.5 3.5 0 010 4.8M12.8 4a5.8 5.8 0 010 8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button type="button" class="nd-icon-btn" id="btn-reset-cycle" title="Sincronizar" aria-label="Sync">
+          <svg class="nd-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M13 8a5 5 0 11-1.4-3.5M13 3v2.6h-2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="lang-switcher nd-lang-pills" id="header-lang-switcher" aria-label="Idioma">
+          <button type="button" class="lang-btn is-active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="pt">PT</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast Pós-WIN Compacto (Gatilho Neuromarketing Aversão à Perda FREE -> VIP) -->
+    <div id="ftd-winstreak-toast" class="ftd-winstreak-toast nd-toast" role="status" aria-live="polite">
+      <div class="ftd-toast-hdr">
+        <span class="ftd-toast-title" id="ftd-toast-title">+1 WIN simulado en modo FREE</span>
+        <button type="button" class="ftd-toast-close" id="ftd-toast-close" title="Cerrar">✕</button>
+      </div>
+      <p class="ftd-toast-body" id="ftd-toast-body">
+        El saldo Demo no se retira. Hazte VIP depositando en TU PROPIO SALDO ($0 por el robot) y opera en Cuenta Real.
+      </p>
+      <button type="button" id="ftd-toast-cta" class="ftd-toast-cta-btn">DESBLOQUEAR CUENTA REAL VIP →</button>
+    </div>
+
+    <!-- ====================================================================
+         FAIXA 2: BENTO DECK COMPACTO (WIDGET PLACAR/TELEMETRIA + WIDGET SWITCH & SETUP OBRIGATÓRIO)
+         ==================================================================== -->
+    <section class="nd-bento-grid">
+
+      <!-- WIDGET ESQUERDO: PLACAR + BARRAS DE TELEMETRIA ESTILO NOTCHPIXEL -->
+      <div class="nd-card nd-score-widget" aria-label="Resultados de la Sesión">
+        <div class="nd-card-top">
+          <span class="nd-eyebrow" id="lbl-v2-profit-hdr">PROFIT DE LA SESIÓN</span>
+          <button type="button" id="ftd-bar-cta-link" class="nd-pain-pill is-demo-pain">
+            <span id="nd-pain-txt">Saldo Falso · Retirar Real</span>
+            <svg class="nd-ico-xs" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3 9L9 3M4.5 3H9v4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="nd-profit-row">
+          <div class="nd-profit-val v2-tabular" id="d1-val-3">+$0.00</div>
+          <div class="nd-balance-stack">
+            <span class="nd-bal-line">
+              <span id="lbl-v2-balance-prefix">Saldo</span>
+              <strong id="hero-odometer" class="v2-tabular" aria-label="$10,000.00">$10,000.00</strong>
+            </span>
+            <span class="nd-gale-line">
+              <span id="lbl-v2-gale-tag">0% Martingale</span> · <span id="lbl-v2-hand-word">Mano</span> <b id="lbl-v2-stake-top" class="v2-tabular">$2.50</b>
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 Barras de Telemetria Fina (Inspiração Direta NotchPixel Stats Widget) -->
+        <div class="nd-telemetry-bars">
+          <div class="nd-tbar-row">
+            <span class="nd-tbar-lbl" id="lbl-v2-win-card">WIN</span>
+            <div class="nd-tbar-track"><div class="nd-tbar-fill is-win" id="nd-bar-win" style="width: 72%"></div></div>
+            <span class="nd-tbar-val is-win v2-tabular" id="val-v2-wins">0</span>
+          </div>
+          <div class="nd-tbar-row">
+            <span class="nd-tbar-lbl" id="lbl-v2-loss-card">LOSS</span>
+            <div class="nd-tbar-track"><div class="nd-tbar-fill is-loss" id="nd-bar-loss" style="width: 14%"></div></div>
+            <span class="nd-tbar-val is-loss v2-tabular" id="val-v2-losses">0</span>
+          </div>
+          <div class="nd-tbar-row">
+            <span class="nd-tbar-lbl" id="lbl-v2-wr-card">ACIERTO</span>
+            <div class="nd-tbar-track"><div class="nd-tbar-fill is-wr" id="nd-bar-wr" style="width: 87.5%"></div></div>
+            <span class="nd-tbar-val is-wr v2-tabular" id="b1-winrate">87.5%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- WIDGET DIREITO: DOCK DO MOTOR :00 + CHECKLIST DE CONFIGURAÇÃO OBRIGATÓRIA + TELEMETRIA IA -->
+      <div id="autotrader-control-deck" class="nd-card nd-engine-widget" aria-label="Control Motor Neural :00">
+        <!-- Checklist Obrigatório Pré-Start (Círculos ○ / ✓ estilo NotchPixel) -->
+        <div class="nd-prereq-strip">
+          <button type="button" class="nd-step-pill" id="nd-step-broker">
+            <span class="nd-step-circle" id="nd-circle-broker"></span>
+            <span id="nd-lbl-step-broker">1. Cuenta Binmax</span>
+          </button>
+          <button type="button" class="nd-step-pill" id="nd-step-setup">
+            <span class="nd-step-circle" id="nd-circle-setup"></span>
+            <span id="nd-lbl-step-setup">2. Configurar Gestión</span>
+          </button>
+        </div>
+
+        <!-- Cápsula Sofisticada de Ignição / Switch de Vidro (Zero botão verde gigante!) -->
+        <div class="nd-switch-dock">
+          <button type="button" id="btn-toggle-arm" class="nd-power-capsule is-paused">
+            <span class="nd-orb-play" id="nd-power-orb" aria-hidden="true">
+              <!-- Play / Pause / Lock SVG alternado via CSS class -->
+              <svg class="nd-svg-play" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M5.2 3.6l7.2 4.4-7.2 4.4V3.6z"/>
+              </svg>
+              <svg class="nd-svg-pause" viewBox="0 0 16 16" fill="currentColor">
+                <rect x="4.2" y="3.5" width="2.6" height="9" rx="0.8"/>
+                <rect x="9.2" y="3.5" width="2.6" height="9" rx="0.8"/>
+              </svg>
+              <svg class="nd-svg-lock" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3.5" y="7.2" width="9" height="6" rx="1.5"/>
+                <path d="M5.4 7.2V5.3a2.6 2.6 0 015.2 0v1.9" stroke-linecap="round"/>
+              </svg>
+            </span>
+
+            <span class="nd-power-texts">
+              <span class="nd-power-title" id="nd-power-main-txt">MOTOR :00 EN ESPERA</span>
+              <span class="nd-power-sub" id="nd-power-sub-txt">Configura tu gestión para iniciar</span>
+            </span>
+
+            <span class="nd-ios-track" aria-hidden="true">
+              <span class="nd-ios-thumb"></span>
+            </span>
+          </button>
+
+          <!-- Botões Circulares Pequenos de Vidro (Setup Sliders + Parada Rápida) -->
+          <button type="button" id="btn-open-settings-drawer" class="nd-round-ctrl" title="Configuración Obligatoria">
+            <svg class="nd-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke-linecap="round"/>
+              <circle cx="5.5" cy="4.5" r="1.4" fill="#070B10"/>
+              <circle cx="10.5" cy="8" r="1.4" fill="#070B10"/>
+              <circle cx="6.8" cy="11.5" r="1.4" fill="#070B10"/>
+            </svg>
+            <span id="lbl-v2-gear-stake" class="v2-tabular">$2.50</span>
+          </button>
+
+          <button type="button" id="btn-kill-switch" class="nd-round-ctrl is-stop-ctrl" title="Desarmar Motor :00" aria-label="Stop">
+            <svg class="nd-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M8 2.5v5" stroke-linecap="round"/>
+              <path d="M4.6 4.4a5.2 5.2 0 106.8 0" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mini-Grade de Info Profissional da IA (Mais Info Sem Poluir!) -->
+        <div class="nd-mini-kpis">
+          <div class="nd-mkpi">
+            <span class="nd-mkpi-lbl" id="nd-lbl-kpi-pair">RADAR IA</span>
+            <span class="nd-mkpi-val v2-tabular" id="hm-asset-label">EUR/USD OTC</span>
+          </div>
+          <div class="nd-mkpi">
+            <span class="nd-mkpi-lbl" id="nd-lbl-kpi-conf">CONFIANZA</span>
+            <span class="nd-mkpi-val is-cyan v2-tabular" id="hm-pout-val">91.0%</span>
+          </div>
+          <div class="nd-mkpi">
+            <span class="nd-mkpi-lbl">PAYOUT</span>
+            <span class="nd-mkpi-val is-green v2-tabular" id="hm-ask-val">85%</span>
+          </div>
+          <div class="nd-mkpi">
+            <span class="nd-mkpi-lbl" id="nd-lbl-kpi-goals">META / STOP</span>
+            <span class="nd-mkpi-val v2-tabular" id="nd-val-goals">+$25 / -$15</span>
+          </div>
+        </div>
+
+        <div class="nd-strategy-bar" id="nd-strategy-live-pills" aria-label="Estrategias IA"></div>
+      </div>
+
+    </section>
+
+    <!-- ====================================================================
+         FAIXA 3: PALCO HERO SINAPSE × TEAR (6 FIOS -> TRANÇA -> ESFERA -> 1 DECISÃO)
+         ==================================================================== -->
+    <section class="nd-card nd-neural-card" aria-label="Núcleo Sinapse × Tear :00">
+      <div class="nd-neural-stage">
+        <canvas id="canvas-neural" class="nd-neural-canvas"></canvas>
+
+        <!-- 6 Sensores de Brecha à Esquerda (Conectados aos 6 Fios do Tear) -->
+        <div class="nd-fiber-col is-left" aria-hidden="true">
+          <div class="nd-sinapse-pill">T:00</div>
+          <div class="nd-sinapse-pill">TRAP</div>
+          <div class="nd-sinapse-pill">GAP</div>
+          <div class="nd-sinapse-pill">FLUX</div>
+          <div class="nd-sinapse-pill">VETO</div>
+          <div class="nd-sinapse-pill">LOCK</div>
+        </div>
+
+        <!-- Saída de Decisão Única à Direita (Ponta da Corda Única) -->
+        <div class="nd-decision-exit" aria-live="polite">
+          <span id="out-val-0" class="nd-decision-pill">COMPRA</span>
+          <span class="nd-decision-meta">Score: <b id="out-val-2" class="v2-tabular">87%</b></span>
+          <span class="nd-decision-meta">Stake: <b id="out-val-4" class="v2-tabular">$2.50</b></span>
+        </div>
+
+        <!-- Slots internos ocultos para paridade de telemetria JS -->
+        <div class="is-hidden" aria-hidden="true">
+          <b id="in-val-0">22.4</b>
+          <b id="in-val-1">00:15</b>
+          <b id="in-val-2">91.0%</b>
+          <b id="in-val-3">-2.14σ</b>
+          <b id="in-val-4">+1.72/s</b>
+          <b id="in-val-5">91.0%</b>
+          <b id="out-val-1">1.08542</b>
+          <b id="out-val-3">NEURAL 3/3</b>
+          <b id="out-val-5">0% GALE</b>
+        </div>
+
+        <!-- Pop Flutuante Discreto de WIN -->
+        <div id="v2-floating-win-pop" class="v2-floating-win is-hidden">+$2.13 WIN</div>
+      </div>
+
+      <!-- Linha Limpa de Status & Contagem Regressiva até :00 (Abaixo do Núcleo · Zero Sobreposição) -->
+      <div class="nd-scrubber-bar" id="neural-lock-banner">
+        <div class="nd-scrubber-track">
+          <div class="nd-scrubber-fill" id="nd-cycle-progress" style="width: 45%"></div>
+        </div>
+        <div id="nlb-content-box" class="nd-scrubber-row">
+          <div class="nd-scrubber-left">
+            <svg class="nd-ico-bolt" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="7" cy="7" r="5.3"/>
+              <path d="M7 4.2V7l1.9 1.2" stroke-linecap="round"/>
+            </svg>
+            <span id="nlb-tag-text" class="nd-whisper-txt">Motor en espera · Confirma tu configuración para iniciar</span>
+            <span id="nlb-action-text" class="is-hidden"></span>
+          </div>
+          <span id="nlb-meta-text" class="nd-whisper-clock v2-tabular">:00s</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FAIXA 4: EXTRATO COMPACTO COM ALTURA FIXA (JAMAIS DEIXA A TELA LONGA!)
+         ==================================================================== -->
+    <section class="nd-card nd-history-card" id="execution-tape">
+      <div class="nd-history-hdr">
+        <div class="nd-history-left">
+          <span class="nd-eyebrow" id="d2-tape-title">ÚLTIMOS RESULTADOS</span>
+          <span class="nd-count-pill v2-tabular" id="b1-trades">0</span>
+        </div>
+        <div class="nd-history-right">
+          <button type="button" class="nd-link-inline" id="btn-footer-broker">Binmax</button>
+          <span id="nf-lod-badge" class="nd-meta-tag">LOD 720P</span>
+          <span id="d2-feed-mode" class="nd-meta-tag is-hidden">IDLE</span>
+          <span id="fc-source-tag" class="nd-meta-tag is-cyan">INIT...</span>
+        </div>
+      </div>
+
+      <div class="nd-history-scroll" id="tape-tbody"></div>
+
+      <div class="is-hidden" aria-hidden="true">
+        <span id="d1-val-2">$0.00</span>
+        <span id="d2-val-3">PAUSADO</span>
+        <span id="deck-exposure-pill">$0.00</span>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODAL / SHEET DE CONFIGURAÇÃO OBRIGATÓRIA PRÉ-START (#v2-settings-sheet)
+         ==================================================================== -->
+    <div id="v2-settings-sheet" class="miniapp-modal-backdrop nd-setup-backdrop" role="dialog" aria-modal="true" aria-labelledby="lbl-v2-sheet-title">
+      <div class="nd-setup-card">
+        <div class="nd-setup-hdr">
+          <div class="nd-setup-title-wrap">
+            <span class="nd-setup-badge" id="nd-setup-step-badge">PASO OBLIGATORIO ANTES DE INICIAR</span>
+            <h3 class="nd-setup-title" id="lbl-v2-sheet-title">Configuración del Motor Neural :00</h3>
+          </div>
+          <button type="button" class="v2-sheet-close" id="btn-close-settings-drawer" aria-label="Cerrar">✕</button>
+        </div>
+
+        <div class="onb-stepper" id="onb-setup-stepper" aria-label="Pasos de activación">
+          <div class="onb-step is-done" id="onb-s-step1">
+            <span class="onb-step-num">✓</span>
+            <span id="lbl-onb-s-s1">Cuenta OK</span>
+          </div>
+          <div class="onb-step is-current" id="onb-s-step2">
+            <span class="onb-step-num">2</span>
+            <span id="lbl-onb-s-s2">Gestión</span>
+          </div>
+          <div class="onb-step" id="onb-s-step3">
+            <span class="onb-step-num">3</span>
+            <span id="lbl-onb-s-s3">Iniciar :00</span>
+          </div>
+        </div>
+
+        <p class="nd-setup-notice" id="nd-setup-notice">
+          Define tu modo de cuenta, valor fijo por entrada (0% Martingale) y límites de ganancia/protección antes de activar la IA.
+        </p>
+
+        <!-- Seletor DEMO vs CONTA REAL -->
+        <div class="deck-account-switch nd-acct-switch" role="group" aria-label="Modo de Cuenta">
+          <button type="button" id="btn-mode-demo" class="acct-mode-btn is-active-demo">
+            <span class="acct-mode-lbl" id="lbl-mode-demo">MODO DEMO</span>
+            <span class="acct-mode-bal" id="val-mode-demo">$10,000.00</span>
+          </button>
+          <button type="button" id="btn-mode-real" class="acct-mode-btn">
+            <span class="acct-mode-lbl" id="lbl-mode-real">CUENTA REAL</span>
+            <span class="acct-mode-bal" id="val-mode-real">$0.00</span>
+          </button>
+        </div>
+
+        <!-- Mão Base ($) -->
+        <div class="v2-field-group">
+          <label class="v2-field-lbl" id="lbl-cfg-stake" for="cfg-stake">VALOR BASE POR ENTRADA ($)</label>
+          <div class="v2-stake-grid" id="stake-chips-bar">
+            <button type="button" class="stake-chip" data-stake="1">$1.00</button>
+            <button type="button" class="stake-chip is-selected" data-stake="2.5">$2.50</button>
+            <button type="button" class="stake-chip" data-stake="5">$5.00</button>
+            <button type="button" class="stake-chip" data-stake="10">$10.00</button>
+          </div>
+          <input type="number" id="cfg-stake" class="df-input v2-input" min="1" max="5000" step="0.5" value="2.50" inputmode="decimal" required>
+        </div>
+
+        <!-- Martingale Opcional (OFF · 1 Gale · 2 Gales + Fator Multiplicador) -->
+        <div class="v2-field-group">
+          <div class="nd-gale-lbl-row">
+            <label class="v2-field-lbl" id="lbl-cfg-gale-mode" for="cfg-gale-factor">MARTINGALE (RECUPERACIÓN)</label>
+            <span class="nd-gale-preview v2-tabular" id="lbl-cfg-gale-preview">Mano Fija $2.50</span>
+          </div>
+          <div class="nd-gale-ctrl-row">
+            <div class="nd-gale-steps-bar" id="gale-steps-bar" role="group" aria-label="Niveles de Martingale">
+              <button type="button" class="gale-step-chip is-selected" data-gale-steps="0" id="btn-gale-0">OFF (Fijo)</button>
+              <button type="button" class="gale-step-chip" data-gale-steps="1" id="btn-gale-1">1 Gale</button>
+              <button type="button" class="gale-step-chip" data-gale-steps="2" id="btn-gale-2">2 Gales</button>
+            </div>
+            <select id="cfg-gale-factor" class="df-select v2-input nd-gale-factor-sel is-hidden" aria-label="Factor Martingale">
+              <option value="2.0">2.0x</option>
+              <option value="2.2" selected>2.2x</option>
+              <option value="2.3">2.3x</option>
+              <option value="2.5">2.5x</option>
+            </select>
+          </div>
+          <input type="hidden" id="cfg-gale-steps" value="0">
+        </div>
+
+        <!-- Meta do Dia & Proteção Obrigatórias -->
+        <div class="v2-two-cols">
+          <div class="v2-field-group">
+            <label class="v2-field-lbl" id="lbl-cfg-stop-win" for="cfg-stop-win">META DE GANANCIA ($)</label>
+            <input type="number" id="cfg-stop-win" class="df-input v2-input is-green" min="1" max="50000" step="1" value="25" inputmode="decimal" required>
+          </div>
+          <div class="v2-field-group">
+            <label class="v2-field-lbl" id="lbl-cfg-stop-loss" for="cfg-stop-loss">LÍMITE STOP-LOSS ($)</label>
+            <input type="number" id="cfg-stop-loss" class="df-input v2-input is-red" min="1" max="50000" step="1" value="15" inputmode="decimal" required>
+          </div>
+        </div>
+
+        <!-- Filtro IA & Mercado -->
+        <div class="v2-two-cols">
+          <div class="v2-field-group">
+            <label class="v2-field-lbl" id="lbl-cfg-min-conf" for="cfg-min-conf">CONFIANZA MÍNIMA IA</label>
+            <select id="cfg-min-conf" class="df-select v2-input">
+              <option value="80">80%</option>
+              <option value="82">82%</option>
+              <option value="85" selected>85% (Base)</option>
+              <option value="88">88%</option>
+              <option value="90">90%</option>
+              <option value="92">92%</option>
+              <option value="95">95% (Sniper)</option>
+            </select>
+          </div>
+          <div class="v2-field-group">
+            <label class="v2-field-lbl" id="lbl-cfg-asset" for="cfg-asset">MERCADO OBJETIVO</label>
+            <select id="cfg-asset" class="df-select v2-input">
+              <option value="AUTO">AUTO (6 Mercados)</option>
+              <option value="EURUSD_OTC">EUR/USD OTC</option>
+              <option value="GBPUSD_OTC">GBP/USD OTC</option>
+              <option value="USDJPY_OTC">USD/JPY OTC</option>
+              <option value="AUDCAD_OTC">AUD/CAD OTC</option>
+              <option value="VOL_50">VOLATILITY 50</option>
+              <option value="VOL_100">VOLATILITY 100</option>
+            </select>
+            <select id="cfg-timeframe" class="is-hidden" aria-label="Timeframe" disabled>
+              <option value="1m" selected>M1 · 60s</option>
+            </select>
+          </div>
+          <div class="v2-field-group">
+            <label class="v2-field-lbl" id="lbl-cfg-strategy" for="cfg-strategy">MODO DE EJECUCIÓN :00</label>
+            <select id="cfg-strategy" class="df-select v2-input">
+              <option value="AUTO">🧠 AUTO (Matriz EV+)</option>
+              <option value="SNIPER">⚡ BYPASS (Punto Ciego :00)</option>
+              <option value="FLUXO">🔓 BRECHA (Presión Oculta)</option>
+              <option value="APEX">🎯 APEX (Pullback Limpio)</option>
+              <option value="TRAP">🪤 TRAP (Caza-Trampas OTC)</option>
+              <option value="QUANT">👻 GHOST (Modo Sigilo)</option>
+            </select>
+            <div class="nd-strategy-warn is-hidden" id="nd-strategy-vol-warn"></div>
+          </div>
+        </div>
+
+        <div class="nd-setup-actions">
+          <button type="button" id="btn-save-config" class="nd-btn-confirm-cfg">Confirmar Configuración</button>
+          <button type="button" id="btn-save-and-arm" class="nd-btn-confirm-arm">Confirmar e Iniciar Motor :00</button>
+        </div>
+        <div class="nd-setup-status-row">
+          <span id="cfg-save-status" class="cfg-save-status">PENDIENTE DE CONFIRMACIÓN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         MODAL SOBERANO 1: CONECTAR OU CRIAR CONTA BINMAX (#broker-connect-modal)
+         ==================================================================== -->
+    <div id="broker-connect-modal" class="license-gate-backdrop miniapp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="broker-modal-title">
+      <div class="ns-login-watermark" aria-hidden="true">
+        <img src="logo-binmax.svg" alt="">
+      </div>
+
+      <div class="license-gate-card vault-luxury-card miniapp-modal-card">
+        <div class="lg-header">
+          <div class="lg-badge" id="broker-modal-badge">CONEXIÓN SEGURA AES-256-GCM · BINMAX</div>
+          <button type="button" class="lg-close-btn" id="btn-close-broker-modal" title="Cerrar">✕</button>
+        </div>
+
+        <div class="onb-tg-instant-pill" id="onb-tg-instant-pill">
+          <span class="onb-tg-dot" aria-hidden="true"></span>
+          <span id="onb-tg-instant-txt">Telegram conectado · Paso 1 de 3</span>
+        </div>
+
+        <div class="onb-stepper" id="onb-broker-stepper" aria-label="Pasos de activación">
+          <div class="onb-step is-current" id="onb-b-step1">
+            <span class="onb-step-num">1</span>
+            <span id="lbl-onb-b-s1">Conectar Binmax</span>
+          </div>
+          <div class="onb-step" id="onb-b-step2">
+            <span class="onb-step-num">2</span>
+            <span id="lbl-onb-b-s2">Gestión</span>
+          </div>
+          <div class="onb-step" id="onb-b-step3">
+            <span class="onb-step-num">3</span>
+            <span id="lbl-onb-b-s3">Iniciar :00</span>
+          </div>
+        </div>
+
+        <div class="vault-hero-brand">
+          <div class="vault-logo-orb" id="broker-logo-orb">
+            <img src="logo-binmax.svg" alt="Binmax Logo" class="vault-logo-img">
+          </div>
+          <div class="lg-title-block">
+            <h2 class="lg-title" id="broker-modal-title">CONECTAR TU CUENTA</h2>
+            <p class="lg-subtitle" id="broker-modal-subtitle">Entra o crea tu cuenta en 15 segundos para que la IA opere en automático por ti.</p>
+          </div>
+        </div>
+
+        <div id="broker-connected-summary" class="broker-connected-box is-hidden">
+          <div class="bcb-row">
+            <span id="lbl-bcb-account">CUENTA ACTIVA:</span>
+            <span class="bcb-val" id="val-bcb-email">---</span>
+          </div>
+          <div class="bcb-row">
+            <span id="lbl-bcb-demo">SALDO DEMO:</span>
+            <span class="bcb-val" id="val-bcb-demo">$10,000.00</span>
+          </div>
+          <div class="bcb-row">
+            <span id="lbl-bcb-real">SALDO REAL:</span>
+            <span class="bcb-val" id="val-bcb-real">$0.00</span>
+          </div>
+        </div>
+
+        <div class="broker-tabs-bar" role="tablist">
+          <button type="button" class="broker-tab-btn is-active" id="tab-broker-connect" role="tab" aria-selected="true">
+            Ya tengo cuenta
+          </button>
+          <button type="button" class="broker-tab-btn" id="tab-broker-register" role="tab" aria-selected="false">
+            Crear en 15s
+          </button>
+        </div>
+
+        <form id="form-broker-connect" class="broker-form" autocomplete="off">
+          <div class="broker-field-box">
+            <label class="vault-step-tag" id="lbl-login-email" for="inp-login-email">TU CORREO</label>
+            <input type="email" id="inp-login-email" class="broker-input" placeholder="tu@correo.com" required autocomplete="off" spellcheck="false">
+          </div>
+          <div class="broker-field-box">
+            <label class="vault-step-tag" id="lbl-login-password" for="inp-login-password">CONTRASEÑA</label>
+            <input type="password" id="inp-login-password" class="broker-input" placeholder="••••••••" required autocomplete="off">
+          </div>
+          <button type="submit" class="lg-activate-btn" id="btn-submit-connect">CONECTAR Y CONTINUAR AL SETUP</button>
+        </form>
+
+        <form id="form-broker-register" class="broker-form is-hidden" autocomplete="off">
+          <div class="broker-field-box">
+            <label class="vault-step-tag" id="lbl-reg-name" for="inp-reg-name">TU NOMBRE</label>
+            <input type="text" id="inp-reg-name" class="broker-input" placeholder="Tu nombre" maxlength="80" required autocomplete="off">
+          </div>
+          <div class="broker-field-box">
+            <label class="vault-step-tag" id="lbl-reg-email" for="inp-reg-email">TU CORREO</label>
+            <input type="email" id="inp-reg-email" class="broker-input" placeholder="tu@correo.com" required autocomplete="off" spellcheck="false">
+          </div>
+          <div class="broker-field-box">
+            <label class="vault-step-tag" id="lbl-reg-password" for="inp-reg-password">CREAR CONTRASEÑA (MÍN. 6)</label>
+            <input type="password" id="inp-reg-password" class="broker-input" placeholder="••••••••" minlength="6" required autocomplete="off">
+          </div>
+          <div class="broker-field-box">
+            <label class="vault-step-tag" id="lbl-reg-country" for="inp-reg-country">PAÍS (CUENTA EN DÓLARES USD)</label>
+            <select id="inp-reg-country" class="broker-select">
+              <option value="BR">Brasil (BR)</option>
+              <option value="MX">México (MX)</option>
+              <option value="CO">Colombia (CO)</option>
+              <option value="AR">Argentina (AR)</option>
+              <option value="PE">Perú (PE)</option>
+              <option value="CL">Chile (CL)</option>
+              <option value="EC">Ecuador (EC)</option>
+              <option value="VE">Venezuela (VE)</option>
+              <option value="BO">Bolivia (BO)</option>
+              <option value="PY">Paraguay (PY)</option>
+              <option value="UY">Uruguay (UY)</option>
+              <option value="CR">Costa Rica (CR)</option>
+              <option value="PA">Panamá (PA)</option>
+              <option value="DO">Rep. Dominicana (DO)</option>
+              <option value="GT">Guatemala (GT)</option>
+              <option value="ES">España (ES)</option>
+              <option value="US">Global / USD (US)</option>
+            </select>
+          </div>
+          <button type="submit" class="lg-activate-btn" id="btn-submit-register">CREAR CUENTA Y CONTINUAR</button>
+        </form>
+
+        <div class="lg-feedback" id="broker-modal-feedback" role="status">
+          Conexión blindada AES-256-GCM. Tus datos jamás quedan guardados en el navegador.
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         MODAL SOBERANO 2: CONFIRMAÇÃO CONTA REAL [RT-05 / RT-11]
+         ==================================================================== -->
+    <div id="real-mode-confirm-modal" class="ftd-hud-modal-backdrop miniapp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="real-modal-badge">
+      <div class="ftd-hud-modal-card hud-theme-amber miniapp-modal-card" id="real-modal-card">
+        <div class="sp-header">
+          <div class="sp-phase-badge ftd-hud-badge" id="real-modal-badge">ACTIVAR CUENTA REAL</div>
+          <div class="sp-header-actions">
+            <button type="button" class="sp-ctrl-btn sp-btn-close ftd-hud-close-btn" id="btn-close-real-modal">✕ CANCELAR</button>
+          </div>
+        </div>
+
+        <div class="ftd-hud-body-box">
+          <p class="ftd-hud-sub" id="real-modal-title">Confirma tu gestión antes de lucrar con saldo REAL</p>
+          <p class="ftd-hud-body" id="real-modal-desc">
+            Para proteger tu dinero, el modo REAL usa 0% Martingale y bloquea entradas mayores al 10% de tu saldo.
+          </p>
+
+          <div class="real-risk-summary-grid">
+            <div class="rrs-cell">
+              <span class="rrs-lbl" id="lbl-rm-balance">SALDO REAL</span>
+              <span class="rrs-val" id="val-rm-balance">$0.00</span>
+            </div>
+            <div class="rrs-cell">
+              <span class="rrs-lbl" id="lbl-rm-stake">MANO FIJA (MÁX 10%)</span>
+              <span class="rrs-val" id="val-rm-stake">$2.50 (10.0%)</span>
+            </div>
+            <div class="rrs-cell">
+              <span class="rrs-lbl" id="lbl-rm-stopwin">META DEL DÍA</span>
+              <span class="rrs-val is-ok" id="val-rm-stopwin">+$25.00</span>
+            </div>
+            <div class="rrs-cell">
+              <span class="rrs-lbl" id="lbl-rm-stoploss">PROTECCIÓN</span>
+              <span class="rrs-val is-ok" id="val-rm-stoploss">-$15.00</span>
+            </div>
+          </div>
+
+          <button type="button" id="btn-rm-autofix-stake" class="ftd-hud-verify-btn is-hidden">
+            Ajustar mano automáticamente al 10% seguro
+          </button>
+
+          <label class="real-confirm-check-row" for="chk-confirm-real-risk">
+            <input type="checkbox" id="chk-confirm-real-risk">
+            <span id="lbl-chk-confirm-real">Confirmo activar CUENTA REAL con mis límites de protección activados.</span>
+          </label>
+        </div>
+
+        <div class="ftd-hud-actions">
+          <div id="real-modal-feedback" class="ftd-hud-feedback is-hidden"></div>
+          <div class="real-modal-btn-row">
+            <button type="button" id="btn-cancel-real-mode" class="ftd-hud-verify-btn">Seguir en DEMO</button>
+            <button type="button" id="btn-confirm-real-mode" class="ftd-hud-primary-cta">ACTIVAR CUENTA REAL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         MODAL SOBERANO 3: PASAPORTE GAMIFICADO FREE -> VIP & HUB MIEMBRO VIP
+         ==================================================================== -->
+    <div id="ftd-paywall-modal" class="license-gate-backdrop miniapp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ftd-paywall-title">
+      <div class="ns-login-watermark" aria-hidden="true">
+        <img src="logo-binmax.svg" alt="">
+      </div>
+
+      <div class="license-gate-card vault-luxury-card miniapp-modal-card nd-vip-modal-card">
+        <div class="lg-header">
+          <div class="lg-badge" id="ftd-paywall-badge">PASAPORTE VIP · $0 COSTO DEL ROBOT</div>
+          <button type="button" class="lg-close-btn is-hidden" id="btn-close-paywall-modal" title="Cerrar">✕</button>
+        </div>
+
+        <!-- VISÃO 1: UPGRADE FREE -> VIP (NEUROMARKETING + ZEIGARNIK 2/3 + REASON-WHY + VALUE STACK) -->
+        <div id="ftd-paywall-section" class="ftd-paywall-section">
+          <div class="ftd-paywall-live-strip" id="ftd-paywall-live-strip">
+            CUENTA REAL BLOQUEADA EN MODO FREE · ACTIVA TU ESTATUS VIP
+          </div>
+
+          <!-- Barra de Gamificação Zeigarnik (2/3 Concluído · Falta 1 Passo) -->
+          <div class="nd-vip-quest-box" id="vip-gamified-quest">
+            <div class="nd-vip-quest-hdr">
+              <span id="lbl-vip-quest-title">PROGRESO A CUENTA REAL VIP</span>
+              <strong id="lbl-vip-quest-pct" class="v2-tabular">2/3 · FALTA 1 PASO</strong>
+            </div>
+            <div class="nd-vip-quest-track">
+              <div class="nd-vip-quest-fill" id="nd-vip-quest-fill" style="width: 67%"></div>
+            </div>
+            <div class="nd-vip-quest-steps">
+              <span class="is-done" id="lbl-vq-step1">1. Cuenta OK</span>
+              <span class="is-done" id="lbl-vq-step2">2. IA Validada</span>
+              <span class="is-next" id="lbl-vq-step3">3. Depósito VIP</span>
+            </div>
+          </div>
+
+          <div class="paywall-operated-stats">
+            <div class="pos-cell">
+              <span class="pos-lbl" id="lbl-pw-orders">ENTRADAS</span>
+              <span class="pos-val" id="val-pw-orders">0</span>
+            </div>
+            <div class="pos-cell">
+              <span class="pos-lbl" id="lbl-pw-winrate">ACIERTO</span>
+              <span class="pos-val" id="val-pw-winrate">87.5%</span>
+            </div>
+            <div class="pos-cell">
+              <span class="pos-lbl" id="lbl-pw-pnl">SIMULADO</span>
+              <span class="pos-val" id="val-pw-pnl">+$0.00</span>
+            </div>
+          </div>
+
+          <h3 class="ftd-paywall-title" id="ftd-paywall-title">100% Del Dinero Es Tuyo. Pasa de FREE a VIP Hoy.</h3>
+          <p class="ftd-paywall-sub" id="ftd-paywall-sub">
+            NO pagas nada por la herramienta ($0 mensualidad). El depósito queda 100% EN TU PROPIO SALDO Binmax para multiplicarlo con la IA en Cuenta Real y retirar cuando quieras.
+          </p>
+
+          <!-- Motivo Crível e Transparente (Reason-Why Institucional) -->
+          <div class="nd-vip-reason-box" id="vip-reason-why-box">
+            <span class="nd-vip-reason-lbl" id="lbl-vip-reason-hdr">¿POR QUÉ SER VIP ES GRATIS AL DEPOSITAR?</span>
+            <p class="nd-vip-reason-txt" id="lbl-vip-reason-body">
+              Los servidores de disparo exacto al :00 tienen cupos limitados: filtramos cuentas sin saldo para evitar retrasos, y la plataforma financia nuestra nube por volumen institucional. Solo ganamos si tú ganas en Cuenta Real.
+            </p>
+          </div>
+
+          <!-- Stack de Sub-Benefícios Exclusivos VIP -->
+          <div class="nd-vip-perks-list" id="vip-perks-grid">
+            <div class="nd-vip-perk-item">
+              <span class="nd-vip-perk-check" aria-hidden="true"></span>
+              <span id="lbl-vip-perk-1">Motor :00 liberado en Cuenta Real (Fila Prioritaria P0 sin límites)</span>
+            </div>
+            <div class="nd-vip-perk-item">
+              <span class="nd-vip-perk-check" aria-hidden="true"></span>
+              <span id="lbl-vip-perk-2">Sala VIP de Apalancamiento (Sesiones de multiplicación guiada)</span>
+            </div>
+            <div class="nd-vip-perk-item">
+              <span class="nd-vip-perk-check" aria-hidden="true"></span>
+              <span id="lbl-vip-perk-3">Grupo VIP Exclusivo (Configuración del día y mejores horarios OTC)</span>
+            </div>
+            <div class="nd-vip-perk-item">
+              <span class="nd-vip-perk-check" aria-hidden="true"></span>
+              <span id="lbl-vip-perk-4">100% de tu capital + ganancias libres para retirar en cualquier momento</span>
+            </div>
+          </div>
+
+          <div class="v2-tier-selector" id="v2-ftd-tiers">
+            <button type="button" class="v2-tier-btn" data-deposit="10" id="btn-tier-10">
+              <span class="v2-tier-amt">$10</span>
+              <span class="v2-tier-desc" id="lbl-tier-10">VIP Básico · Cuenta Real + Grupo VIP</span>
+            </button>
+            <button type="button" class="v2-tier-btn is-recommended" data-deposit="25" id="btn-tier-25">
+              <span class="v2-tier-amt">$25</span>
+              <span class="v2-tier-desc" id="lbl-tier-25">BANCA VIP RECOMENDADA · + Sala Apalancamiento</span>
+            </button>
+            <button type="button" class="v2-tier-btn" data-deposit="50" id="btn-tier-50">
+              <span class="v2-tier-amt">$50+</span>
+              <span class="v2-tier-desc" id="lbl-tier-50">VIP ESCALA DOBLE · Máximo Margen</span>
+            </button>
+          </div>
+
+          <button type="button" id="btn-ftd-deposit-now" class="ftd-paywall-deposit-btn">
+            DEPOSITAR EN MI SALDO Y ACTIVAR VIP →
+          </button>
+
+          <button type="button" class="ftd-paywall-check-btn" id="btn-ftd-check-deposit">
+            Ya completé mi depósito — Desbloquear VIP ahora
+          </button>
+
+          <div class="lg-feedback is-hidden" id="ftd-paywall-feedback" role="alert"></div>
+        </div>
+
+        <!-- VISÃO 2: HUB EXCLUSIVO DO MEMBRO VIP ATIVO (QUANDO JÁ É VIP E TOCA NO BADGE VIP) -->
+        <div id="vip-unlocked-hub-section" class="ftd-paywall-section is-hidden">
+          <div class="ftd-paywall-live-strip" id="lbl-vip-hub-strip">
+            ESTATUS MIEMBRO VIP ACTIVO · ACCESO ILIMITADO FILA P0
+          </div>
+          <h3 class="ftd-paywall-title" id="lbl-vip-hub-title">Tu Ecosistema VIP Está Desbloqueado</h3>
+          <p class="ftd-paywall-sub" id="lbl-vip-hub-sub">
+            100% de tu saldo y ganancias están bajo tu control. Activa la Cuenta Real en el Motor :00 y entra a tus canales exclusivos:
+          </p>
+
+          <div class="nd-vip-hub-actions">
+            <button type="button" id="btn-vip-go-real" class="ftd-paywall-deposit-btn">
+              OPERAR EN CUENTA REAL AHORA →
+            </button>
+            <button type="button" id="btn-vip-open-leverage" class="ftd-paywall-check-btn">
+              SALA VIP DE APALANCAMIENTO →
+            </button>
+            <button type="button" id="btn-vip-open-group" class="ftd-paywall-check-btn">
+              GRUPO VIP EXCLUSIVO →
+            </button>
+            <button type="button" id="btn-vip-topup" class="ftd-paywall-check-btn">
+              RECARGAR SALDO EN BINMAX
+            </button>
+          </div>
+          <div class="lg-feedback is-hidden" id="vip-hub-feedback" role="status"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script id="bmx-tg-webapp-sdk" src="https://telegram.org/js/telegram-web-app.js" async></script>
+  <script src="terminal-neural.js?v=3.5"></script>
+  <script src="miniapp-client.js?v=3.7"></script>
+</body>
+</html>
